@@ -2,8 +2,8 @@ function validatePayment(req, res, next) {
   const { amount, paidOn } = req.body ?? {};
   const errors = [];
 
-  if (!Number.isFinite(amount) || amount <= 0) {
-    errors.push('amount must be a number greater than 0');
+  if (!Number.isFinite(amount) || amount < 0.01 || amount > 9999999999.99) {
+    errors.push('amount must be a number between 0.01 and 9999999999.99');
   }
 
   const validDate =

@@ -15,8 +15,8 @@ function validateExpense(data, partial = false) {
   }
 
   if (!partial || data.amount !== undefined) {
-    if (!Number.isFinite(data.amount) || data.amount <= 0) {
-      errors.push('amount must be a number greater than 0');
+    if (!Number.isFinite(data.amount) || data.amount < 0.01) {
+      errors.push('amount must be a number of at least 0.01');
     } else if (data.amount > 9999999999.99) {
       errors.push('amount must not exceed 9999999999.99');
     }
