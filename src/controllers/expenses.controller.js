@@ -1,3 +1,4 @@
+
 const model = require('../models/expenses.model');
 
 async function getAll(req, res) {
@@ -27,7 +28,7 @@ async function create(req, res) {
 }
 
 async function replace(req, res) {
-  const expense = await model.update(req.params.id, req.body, false);
+  const expense = await model.update(req.params.id, req.body);
 
   if (!expense) {
     return res.status(404).json({
@@ -39,7 +40,7 @@ async function replace(req, res) {
 }
 
 async function patch(req, res) {
-  const expense = await model.update(req.params.id, req.body, true);
+  const expense = await model.update(req.params.id, req.body);
 
   if (!expense) {
     return res.status(404).json({
@@ -62,4 +63,11 @@ async function remove(req, res) {
   res.status(204).end();
 }
 
-module.exports = { getAll, getOne, create, replace, patch, remove };
+module.exports = {
+  getAll,
+  getOne,
+  create,
+  replace,
+  patch,
+  remove
+};

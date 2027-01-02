@@ -1,6 +1,5 @@
-
 function validatePayment(req, res, next) {
-  const { amount, paidOn } = req.body;
+  const { amount, paidOn } = req.body ?? {};
   const errors = [];
 
   if (!Number.isFinite(amount) || amount <= 0) {

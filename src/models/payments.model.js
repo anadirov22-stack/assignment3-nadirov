@@ -1,11 +1,12 @@
-const pool = require('../config/db');
+
+const pool = require('../db');
 
 function mapPayment(row) {
   return {
     id: row.id,
     expenseId: row.expense_id,
     amount: Number(row.amount),
-    paidOn: row.paid_on.toISOString().slice(0, 10),
+    paidOn: row.paid_on,
     createdAt: row.created_at
   };
 }

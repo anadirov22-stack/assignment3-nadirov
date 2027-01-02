@@ -1,5 +1,5 @@
 
-const pool = require('../config/db');
+const pool = require('../db');
 
 function mapExpense(row) {
   if (!row) return null;
@@ -9,7 +9,7 @@ function mapExpense(row) {
     description: row.description,
     amount: Number(row.amount),
     category: row.category,
-    date: row.date.toISOString().slice(0, 10),
+    date: row.date,
     createdAt: row.created_at,
     updatedAt: row.updated_at
   };
@@ -23,7 +23,7 @@ async function findAll(category) {
       `SELECT * FROM expenses
        WHERE LOWER(category) = LOWER($1)
        ORDER BY date DESC`,
-      [category]
+      [category.trim()]
     );
   } else {
     result = await pool.query(
@@ -63,7 +63,7 @@ async function findById(id) {
     id: row.id,
     expenseId: row.expense_id,
     amount: Number(row.amount),
-    paidOn: row.paid_on.toISOString().slice(0, 10),
+    paidOn: row.paid_on,
     createdAt: row.created_at
   }));
 
@@ -81,7 +81,7 @@ async function create(body) {
   return mapExpense(result.rows[0]);
 }
 
-async function update(id, body, partial = false) {
+async function update(id, body) {
   const fields = ['description', 'amount', 'category', 'date'];
 
   const updates = fields.filter(field => body[field] !== undefined);
