@@ -1,9 +1,11 @@
-
 {
   "info": {
+    "_postman_id": "9db35099-4118-4433-8702-1a2795960671",
     "name": "Assignment 3 Expenses API - Ali Nadirov",
     "description": "PostgreSQL Expenses API. Student: Ali Nadirov, Group: SE-2535, Variant: 9.",
-    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "60908977",
+    "_collection_link": "https://go.postman.co/collection/60908977-9db35099-4118-4433-8702-1a2795960671?source=collection_link"
   },
   "item": [
     {
@@ -11,10 +13,6 @@
       "item": [
         {
           "name": "GET API Info",
-          "request": {
-            "method": "GET",
-            "url": "{{baseUrl}}/"
-          },
           "event": [
             {
               "listen": "test",
@@ -26,7 +24,21 @@
                 ]
               }
             }
-          ]
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                ""
+              ]
+            }
+          },
+          "response": []
         }
       ]
     },
@@ -35,10 +47,6 @@
       "item": [
         {
           "name": "GET All Expenses",
-          "request": {
-            "method": "GET",
-            "url": "{{baseUrl}}/api/expenses"
-          },
           "event": [
             {
               "listen": "test",
@@ -51,14 +59,25 @@
                 ]
               }
             }
-          ]
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/expenses",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "expenses"
+              ]
+            }
+          },
+          "response": []
         },
         {
           "name": "GET Expense by ID",
-          "request": {
-            "method": "GET",
-            "url": "{{baseUrl}}/api/expenses/11111111-1111-4111-8111-111111111111"
-          },
           "event": [
             {
               "listen": "test",
@@ -71,29 +90,82 @@
                 ]
               }
             }
-          ]
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/expenses/11111111-1111-4111-8111-111111111111",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "expenses",
+                "11111111-1111-4111-8111-111111111111"
+              ]
+            }
+          },
+          "response": []
         },
         {
           "name": "GET Filter by Category",
-          "request": {
-            "method": "GET",
-            "url": "{{baseUrl}}/api/expenses?category=shopping"
-          },
           "event": [
             {
               "listen": "test",
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test('Status is 200', () => pm.response.to.have.status(200));",
-                  "pm.test('Category filtering works', () => pm.expect(pm.response.json().data.every(e => e.category.toLowerCase() === 'shopping')).to.eql(true));"
+                  "pm.test('Status is 200', () => {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Category filtering works', () => {",
+                  "    const data = pm.response.json().data;",
+                  "    pm.expect(data).to.not.be.empty;",
+                  "    pm.expect(data.every(e => e.category === 'Shopping')).to.eql(true);",
+                  "});"
                 ]
               }
             }
-          ]
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/expenses?category=Shopping",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "expenses"
+              ],
+              "query": [
+                {
+                  "key": "category",
+                  "value": "Shopping"
+                }
+              ]
+            }
+          },
+          "response": []
         },
         {
           "name": "POST Create Expense",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 201', () => pm.response.to.have.status(201));",
+                  "pm.test('Created expense has an ID', () => pm.expect(pm.response.json().data.id).to.be.a('string'));",
+                  "pm.collectionVariables.set('expenseId', pm.response.json().data.id);"
+                ]
+              }
+            }
+          ],
           "request": {
             "method": "POST",
             "header": [
@@ -111,24 +183,33 @@
                 }
               }
             },
-            "url": "{{baseUrl}}/api/expenses"
+            "url": {
+              "raw": "{{baseUrl}}/api/expenses",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "expenses"
+              ]
+            }
           },
+          "response": []
+        },
+        {
+          "name": "PUT Replace Expense",
           "event": [
             {
               "listen": "test",
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test('Status is 201', () => pm.response.to.have.status(201));",
-                  "pm.test('Created expense has an ID', () => pm.expect(pm.response.json().data.id).to.be.a('string'));",
-                  "pm.collectionVariables.set('expenseId', pm.response.json().data.id);"
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Description was replaced', () => pm.expect(pm.response.json().data.description).to.eql('Updated Postman expense'));"
                 ]
               }
             }
-          ]
-        },
-        {
-          "name": "PUT Replace Expense",
+          ],
           "request": {
             "method": "PUT",
             "header": [
@@ -146,8 +227,22 @@
                 }
               }
             },
-            "url": "{{baseUrl}}/api/expenses/{{expenseId}}"
+            "url": {
+              "raw": "{{baseUrl}}/api/expenses/{{expenseId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "expenses",
+                "{{expenseId}}"
+              ]
+            }
           },
+          "response": []
+        },
+        {
+          "name": "PATCH Update Expense",
           "event": [
             {
               "listen": "test",
@@ -155,14 +250,11 @@
                 "type": "text/javascript",
                 "exec": [
                   "pm.test('Status is 200', () => pm.response.to.have.status(200));",
-                  "pm.test('Description was replaced', () => pm.expect(pm.response.json().data.description).to.eql('Updated Postman expense'));"
+                  "pm.test('Category was updated', () => pm.expect(pm.response.json().data.category).to.eql('Food'));"
                 ]
               }
             }
-          ]
-        },
-        {
-          "name": "PATCH Update Expense",
+          ],
           "request": {
             "method": "PATCH",
             "header": [
@@ -180,20 +272,19 @@
                 }
               }
             },
-            "url": "{{baseUrl}}/api/expenses/{{expenseId}}"
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('Status is 200', () => pm.response.to.have.status(200));",
-                  "pm.test('Category was updated', () => pm.expect(pm.response.json().data.category).to.eql('Food'));"
-                ]
-              }
+            "url": {
+              "raw": "{{baseUrl}}/api/expenses/{{expenseId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "expenses",
+                "{{expenseId}}"
+              ]
             }
-          ]
+          },
+          "response": []
         }
       ]
     },
@@ -202,10 +293,6 @@
       "item": [
         {
           "name": "GET Payments",
-          "request": {
-            "method": "GET",
-            "url": "{{baseUrl}}/api/expenses/11111111-1111-4111-8111-111111111111/payments"
-          },
           "event": [
             {
               "listen": "test",
@@ -217,10 +304,40 @@
                 ]
               }
             }
-          ]
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/expenses/11111111-1111-4111-8111-111111111111/payments",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "expenses",
+                "11111111-1111-4111-8111-111111111111",
+                "payments"
+              ]
+            }
+          },
+          "response": []
         },
         {
           "name": "POST Create Payment",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 201', () => pm.response.to.have.status(201));",
+                  "pm.test('Payment has an ID', () => pm.expect(pm.response.json().data.id).to.be.a('string'));",
+                  "pm.collectionVariables.set('paymentId', pm.response.json().data.id);"
+                ]
+              }
+            }
+          ],
           "request": {
             "method": "POST",
             "header": [
@@ -238,28 +355,23 @@
                 }
               }
             },
-            "url": "{{baseUrl}}/api/expenses/{{expenseId}}/payments"
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('Status is 201', () => pm.response.to.have.status(201));",
-                  "pm.test('Payment has an ID', () => pm.expect(pm.response.json().data.id).to.be.a('string'));",
-                  "pm.collectionVariables.set('paymentId', pm.response.json().data.id);"
-                ]
-              }
+            "url": {
+              "raw": "{{baseUrl}}/api/expenses/{{expenseId}}/payments",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "expenses",
+                "{{expenseId}}",
+                "payments"
+              ]
             }
-          ]
+          },
+          "response": []
         },
         {
           "name": "DELETE Payment",
-          "request": {
-            "method": "DELETE",
-            "url": "{{baseUrl}}/api/expenses/{{expenseId}}/payments/{{paymentId}}"
-          },
           "event": [
             {
               "listen": "test",
@@ -270,7 +382,62 @@
                 ]
               }
             }
-          ]
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/expenses/{{expenseId}}/payments/{{paymentId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "expenses",
+                "{{expenseId}}",
+                "payments",
+                "{{paymentId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET Payments for Missing Expense",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 404', () => {",
+                  "    pm.response.to.have.status(404);",
+                  "});",
+                  "",
+                  "pm.test('Expense not found error is returned', () => {",
+                  "    pm.expect(pm.response.json().error.message).to.eql('Expense not found');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/expenses/99999999-9999-4999-8999-999999999999/payments",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "expenses",
+                "99999999-9999-4999-8999-999999999999",
+                "payments"
+              ]
+            }
+          },
+          "response": []
         }
       ]
     },
@@ -279,10 +446,6 @@
       "item": [
         {
           "name": "GET Convert KZT to USD",
-          "request": {
-            "method": "GET",
-            "url": "{{baseUrl}}/api/expenses/11111111-1111-4111-8111-111111111111/convert?to=USD"
-          },
           "event": [
             {
               "listen": "test",
@@ -295,7 +458,30 @@
                 ]
               }
             }
-          ]
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/expenses/11111111-1111-4111-8111-111111111111/convert?to=USD",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "expenses",
+                "11111111-1111-4111-8111-111111111111",
+                "convert"
+              ],
+              "query": [
+                {
+                  "key": "to",
+                  "value": "USD"
+                }
+              ]
+            }
+          },
+          "response": []
         }
       ]
     },
@@ -304,6 +490,18 @@
       "item": [
         {
           "name": "ERROR Invalid Expense Data",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 400', () => pm.response.to.have.status(400));",
+                  "pm.test('Validation error is returned', () => pm.expect(pm.response.json().error.message).to.eql('Validation failed'));"
+                ]
+              }
+            }
+          ],
           "request": {
             "method": "POST",
             "header": [
@@ -321,8 +519,21 @@
                 }
               }
             },
-            "url": "{{baseUrl}}/api/expenses"
+            "url": {
+              "raw": "{{baseUrl}}/api/expenses",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "expenses"
+              ]
+            }
           },
+          "response": []
+        },
+        {
+          "name": "ERROR Invalid JSON",
           "event": [
             {
               "listen": "test",
@@ -330,14 +541,11 @@
                 "type": "text/javascript",
                 "exec": [
                   "pm.test('Status is 400', () => pm.response.to.have.status(400));",
-                  "pm.test('Validation error is returned', () => pm.expect(pm.response.json().error.message).to.eql('Validation failed'));"
+                  "pm.test('Invalid JSON message is returned', () => pm.expect(pm.response.json().error.message).to.eql('Invalid JSON in request body'));"
                 ]
               }
             }
-          ]
-        },
-        {
-          "name": "ERROR Invalid JSON",
+          ],
           "request": {
             "method": "POST",
             "header": [
@@ -355,27 +563,21 @@
                 }
               }
             },
-            "url": "{{baseUrl}}/api/expenses"
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('Status is 400', () => pm.response.to.have.status(400));",
-                  "pm.test('Invalid JSON message is returned', () => pm.expect(pm.response.json().error.message).to.eql('Invalid JSON in request body'));"
-                ]
-              }
+            "url": {
+              "raw": "{{baseUrl}}/api/expenses",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "expenses"
+              ]
             }
-          ]
+          },
+          "response": []
         },
         {
           "name": "ERROR Expense Not Found",
-          "request": {
-            "method": "GET",
-            "url": "{{baseUrl}}/api/expenses/99999999-9999-4999-8999-999999999999"
-          },
           "event": [
             {
               "listen": "test",
@@ -386,14 +588,26 @@
                 ]
               }
             }
-          ]
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/expenses/99999999-9999-4999-8999-999999999999",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "expenses",
+                "99999999-9999-4999-8999-999999999999"
+              ]
+            }
+          },
+          "response": []
         },
         {
           "name": "ERROR Invalid UUID",
-          "request": {
-            "method": "GET",
-            "url": "{{baseUrl}}/api/expenses/invalid-id"
-          },
           "event": [
             {
               "listen": "test",
@@ -404,14 +618,26 @@
                 ]
               }
             }
-          ]
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/expenses/invalid-id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "expenses",
+                "invalid-id"
+              ]
+            }
+          },
+          "response": []
         },
         {
           "name": "ERROR Unsupported Method",
-          "request": {
-            "method": "POST",
-            "url": "{{baseUrl}}/api/expenses/11111111-1111-4111-8111-111111111111"
-          },
           "event": [
             {
               "listen": "test",
@@ -422,14 +648,26 @@
                 ]
               }
             }
-          ]
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/expenses/11111111-1111-4111-8111-111111111111",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "expenses",
+                "11111111-1111-4111-8111-111111111111"
+              ]
+            }
+          },
+          "response": []
         },
         {
           "name": "ERROR Unknown Path",
-          "request": {
-            "method": "GET",
-            "url": "{{baseUrl}}/api/not-a-real-route"
-          },
           "event": [
             {
               "listen": "test",
@@ -440,10 +678,36 @@
                 ]
               }
             }
-          ]
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/not-a-real-route",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "not-a-real-route"
+              ]
+            }
+          },
+          "response": []
         },
         {
           "name": "ERROR Invalid Payment",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 400', () => pm.response.to.have.status(400));"
+                ]
+              }
+            }
+          ],
           "request": {
             "method": "POST",
             "header": [
@@ -461,26 +725,23 @@
                 }
               }
             },
-            "url": "{{baseUrl}}/api/expenses/11111111-1111-4111-8111-111111111111/payments"
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('Status is 400', () => pm.response.to.have.status(400));"
-                ]
-              }
+            "url": {
+              "raw": "{{baseUrl}}/api/expenses/11111111-1111-4111-8111-111111111111/payments",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "expenses",
+                "11111111-1111-4111-8111-111111111111",
+                "payments"
+              ]
             }
-          ]
+          },
+          "response": []
         },
         {
           "name": "ERROR Invalid Currency",
-          "request": {
-            "method": "GET",
-            "url": "{{baseUrl}}/api/expenses/11111111-1111-4111-8111-111111111111/convert?to=invalid"
-          },
           "event": [
             {
               "listen": "test",
@@ -491,14 +752,33 @@
                 ]
               }
             }
-          ]
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/expenses/11111111-1111-4111-8111-111111111111/convert?to=invalid",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "expenses",
+                "11111111-1111-4111-8111-111111111111",
+                "convert"
+              ],
+              "query": [
+                {
+                  "key": "to",
+                  "value": "invalid"
+                }
+              ]
+            }
+          },
+          "response": []
         },
         {
           "name": "ERROR Unknown Currency",
-          "request": {
-            "method": "GET",
-            "url": "{{baseUrl}}/api/expenses/11111111-1111-4111-8111-111111111111/convert?to=ZZZ"
-          },
           "event": [
             {
               "listen": "test",
@@ -509,14 +789,33 @@
                 ]
               }
             }
-          ]
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/expenses/11111111-1111-4111-8111-111111111111/convert?to=ZZZ",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "expenses",
+                "11111111-1111-4111-8111-111111111111",
+                "convert"
+              ],
+              "query": [
+                {
+                  "key": "to",
+                  "value": "ZZZ"
+                }
+              ]
+            }
+          },
+          "response": []
         },
         {
           "name": "ERROR Missing Currency Parameter",
-          "request": {
-            "method": "GET",
-            "url": "{{baseUrl}}/api/expenses/11111111-1111-4111-8111-111111111111/convert"
-          },
           "event": [
             {
               "listen": "test",
@@ -527,7 +826,24 @@
                 ]
               }
             }
-          ]
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/expenses/11111111-1111-4111-8111-111111111111/convert",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "expenses",
+                "11111111-1111-4111-8111-111111111111",
+                "convert"
+              ]
+            }
+          },
+          "response": []
         }
       ]
     },
@@ -536,10 +852,6 @@
       "item": [
         {
           "name": "DELETE Created Expense",
-          "request": {
-            "method": "DELETE",
-            "url": "{{baseUrl}}/api/expenses/{{expenseId}}"
-          },
           "event": [
             {
               "listen": "test",
@@ -550,7 +862,23 @@
                 ]
               }
             }
-          ]
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/expenses/{{expenseId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "expenses",
+                "{{expenseId}}"
+              ]
+            }
+          },
+          "response": []
         }
       ]
     }
@@ -558,18 +886,15 @@
   "variable": [
     {
       "key": "baseUrl",
-      "value": "http://localhost:3000",
-      "type": "string"
+      "value": "http://localhost:3000"
     },
     {
       "key": "expenseId",
-      "value": "",
-      "type": "string"
+      "value": ""
     },
     {
       "key": "paymentId",
-      "value": "",
-      "type": "string"
+      "value": ""
     }
   ]
 }
