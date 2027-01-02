@@ -123,7 +123,7 @@
                   "pm.test('Category filtering works', () => {",
                   "    const data = pm.response.json().data;",
                   "    pm.expect(data).to.not.be.empty;",
-                  "    pm.expect(data.every(e => e.category === 'Shopping')).to.eql(true);",
+                  "    pm.expect(data.every(e => e.category === 'Food')).to.eql(true);",
                   "});"
                 ]
               }
@@ -133,7 +133,7 @@
             "method": "GET",
             "header": [],
             "url": {
-              "raw": "{{baseUrl}}/api/expenses?category=Shopping",
+              "raw": "{{baseUrl}}/api/expenses?category=Food",
               "host": [
                 "{{baseUrl}}"
               ],
@@ -144,7 +144,7 @@
               "query": [
                 {
                   "key": "category",
-                  "value": "Shopping"
+                  "value": "Food"
                 }
               ]
             }
