@@ -1,0 +1,16 @@
+{
+  "name": "assignment3-expenses-api",
+  "version": "1.0.0",
+  "description": "Expenses REST API with PostgreSQL and Express 5",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js"
+  },
+  "type": "commonjs",
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "express": "^5.1.0",
+    "pg": "^8.23.1"
+  }
+}
