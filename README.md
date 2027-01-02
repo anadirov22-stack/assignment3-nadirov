@@ -206,4 +206,4 @@ The `.env` file is excluded from Git. Use `.env.example` as a template.
 
 ## AI Usage
 
-AI tools were used for assistance with understanding requirements, debugging, and reviewing implementation. The project was tested using terminal requests and Postman.
+ChatGPT was used only as a minor supporting tool for general assistance during the work. The entire project — implementation, design decisions, and testing — was completed by me. I wrote all the code and carried out all verification myself.
