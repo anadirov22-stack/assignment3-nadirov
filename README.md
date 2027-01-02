@@ -148,11 +148,11 @@ The relationship between expenses and payments is one-to-many. Deleting an expen
 ## Validation
 
 - Description must be a non-empty string.
-- Amount must be a finite number greater than zero.
+- Amount must be a finite number of at least 0.01 and must not exceed 9999999999.99.
 - Category must be a non-empty string.
 - Dates must use the `YYYY-MM-DD` format.
 - PATCH requires at least one supported field.
-- Payment amounts must be greater than zero.
+- Payment amounts must be between 0.01 and 9999999999.99.
 - Invalid UUIDs return 404 responses.
 - Database CHECK and foreign key constraints protect data integrity.
 
