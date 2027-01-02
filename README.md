@@ -25,7 +25,7 @@
 
 ## Installation and Setup
 
-1. Install dependencies:
+1. Clone the repository and install dependencies:
 
 ```bash
 npm install
@@ -37,20 +37,26 @@ npm install
 CREATE DATABASE assignment3_expenses;
 ```
 
-3. Create a `.env` file in the project root:
+3. Create your environment file:
+
+```bash
+cp .env.example .env
+```
+
+4. Configure `.env` in the project root:
 
 ```env
 DATABASE_URL=postgresql://localhost:5432/assignment3_expenses
 PORT=3000
 ```
 
-4. Create the database tables:
+5. Create the database tables:
 
 ```bash
 psql -d assignment3_expenses -f db/schema.sql
 ```
 
-5. Insert sample data:
+6. Insert sample data:
 
 ```bash
 psql -d assignment3_expenses -f db/seed.sql
@@ -95,6 +101,10 @@ The application uses PostgreSQL with two tables.
 - `created_at`: creation timestamp
 
 The relationship between expenses and payments is one-to-many. Deleting an expense automatically deletes its payments through `ON DELETE CASCADE`.
+
+### Entity Relationship Diagram
+
+![Entity Relationship Diagram](docs/ERD.png)
 
 ## API Endpoints
 
@@ -144,6 +154,7 @@ The relationship between expenses and payments is one-to-many. Deleting an expen
 - PATCH requires at least one supported field.
 - Payment amounts must be greater than zero.
 - Invalid UUIDs return 404 responses.
+- Database CHECK and foreign key constraints protect data integrity.
 
 ## Currency Conversion
 
@@ -157,13 +168,36 @@ Example:
 GET /api/expenses/11111111-1111-4111-8111-111111111111/convert?to=USD
 ```
 
-The API converts an expense amount from KZT into the requested currency. The external request uses a 5-second timeout.
+The API converts an expense amount from KZT into the requested currency.
+
+The response includes:
+
+- `expenseId`
+- `amount`
+- `from`
+- `to`
+- `rate`
+- `convertedAmount`
+
+The external request uses a 5-second timeout.
+
+## What Changed Since Assignment 2
+
+- Replaced JSON file storage with PostgreSQL.
+- Added database tables for expenses and payments.
+- Added a PostgreSQL connection pool using `pg`.
+- Moved database queries into model files.
+- Added parameterized SQL queries.
+- Added payment management endpoints.
+- Added automatic deletion of related payments.
+- Added external currency conversion.
+- Added database constraints and environment configuration.
 
 ## Architecture
 
 - `src/server.js` starts the Express server.
 - `src/app.js` configures the application and middleware.
-- `src/config/db.js` creates the PostgreSQL connection pool.
+- `src/db.js` creates the PostgreSQL connection pool.
 - `src/routes/` defines API routes.
 - `src/controllers/` handles HTTP requests and responses.
 - `src/models/` contains database queries.
@@ -193,7 +227,11 @@ Run the collection using Postman Runner.
 
 The collection tests API information, expense operations, payment operations, currency conversion, and error cases.
 
-All 37 Postman tests passed successfully.
+All 39 Postman tests passed successfully.
+
+### Postman Test Results
+
+![Postman test results](docs/postman-tests.png)
 
 ## Environment Variables
 
